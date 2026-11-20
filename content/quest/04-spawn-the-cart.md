@@ -84,7 +84,6 @@ package gemminer
 import klyph.app.App
 import klyph.app.Assets
 import klyph.render.TextureRegion
-import klyph.render.asRegion
 
 /** Every picture the game draws, loaded once at startup from the assets/ folder. */
 class Art(
@@ -96,11 +95,11 @@ class Art(
 ) {
     companion object {
         fun load(assets: Assets): Art = Art(
-            cart = assets.texture("cart.png").asRegion(),
-            gem = assets.texture("gem.png").asRegion(),
-            rock = assets.texture("rock.png").asRegion(),
-            sparkle = assets.texture("sparkle.png").asRegion(),
-            wall = assets.texture("wall.png").asRegion(),
+            cart = assets.region("cart.png"),
+            gem = assets.region("gem.png"),
+            rock = assets.region("rock.png"),
+            sparkle = assets.region("sparkle.png"),
+            wall = assets.region("wall.png"),
         )
     }
 }
@@ -109,7 +108,7 @@ class Art(
 val App.art: Art get() = resources.get()
 ```
 
-We load **all** the pictures now, even the ones we'll use later. Each one becomes a {{< term "texture" >}} in the graphics card.
+We load **all** the pictures now, even the ones we'll use later. `region` copies each one into a {{< term "texture" >}} in the graphics card and hands back the whole picture, ready for a sprite.
 
 The `Art` object will be a {{< idea "resources" "resource" >}}: something the whole game shares that isn't an entity. The last line is a little shortcut so any system can just say `app.art`.
 

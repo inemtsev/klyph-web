@@ -3,7 +3,6 @@ package gemminer
 import klyph.app.App
 import klyph.app.Assets
 import klyph.render.TextureRegion
-import klyph.render.asRegion
 
 /** Every picture the game draws, loaded once at startup from the assets/ folder. */
 class Art(
@@ -15,11 +14,11 @@ class Art(
 ) {
     companion object {
         fun load(assets: Assets): Art = Art(
-            cart = assets.texture("cart.png").asRegion(),
-            gem = assets.texture("gem.png").asRegion(),
-            rock = assets.texture("rock.png").asRegion(),
-            sparkle = assets.texture("sparkle.png").asRegion(),
-            wall = assets.texture("wall.png").asRegion(),
+            cart = assets.region("cart.png"),
+            gem = assets.region("gem.png"),
+            rock = assets.region("rock.png"),
+            sparkle = assets.region("sparkle.png"),
+            wall = assets.region("wall.png"),
         )
     }
 }

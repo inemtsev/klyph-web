@@ -20,6 +20,8 @@ When a picture is drawn bigger than it really is, the graphics card has to fill 
 val hero = app.assets.texture("hero.png", SamplerFilter.NEAREST).asRegion()
 ```
 
+This loads the hero as a texture of its own, which you can also cut into frames. For a picture you only ever show whole, `app.assets.region("hero.png", SamplerFilter.NEAREST)` does it in one call (see {{< term "texture" >}}).
+
 Scale pixel art by whole numbers (2×, 3×, 4×) so every pixel stays the same size. klyph's built-in font is pixel art too, and always crisp.
 
 Free tools to try: [Piskel](https://www.piskelapp.com/) (in the browser), [LibreSprite](https://libresprite.github.io/).

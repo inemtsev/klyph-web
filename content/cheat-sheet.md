@@ -54,7 +54,7 @@ In `FIXED_UPDATE`, `isJustPressed` and `isJustReleased` mean "since the last ste
 ## Assets and sound
 
 ```kotlin
-val pic = app.assets.texture("hero.png").asRegion()
+val pic = app.assets.region("hero.png")      // a whole picture, ready for a Sprite (1.3)
 val ding = app.assets.sound("ding.wav")
 val song = app.assets.musicTrack("music.ogg")
 
@@ -147,7 +147,7 @@ New imports: `klyph.app.drawnPositionOf`, `klyph.entity.snapInterpolation`, `kly
 
 ## Drawing (RENDER only)
 
-Screen space unless you pass `space = DrawSpace.WORLD`:
+Three spaces, drawn in this order: `DrawSpace.BACKGROUND` (under the world, in points), `DrawSpace.WORLD` (with the camera) and `DrawSpace.SCREEN` (on top, the default). See {{< term "layers" >}}.
 
 ```kotlin
 app.canvas.drawText(app.assets.defaultFont, "SCORE 10", x = 16f, y = 16f, scale = 3f, shadow = TextShadow())

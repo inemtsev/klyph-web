@@ -44,7 +44,6 @@ art_only = '''package gemminer
 import klyph.app.App
 import klyph.app.Assets
 import klyph.render.TextureRegion
-import klyph.render.asRegion
 
 ''' + block(art, '/** Every picture', '/** Every sound') + '''/** A shortcut, so a system can write `app.art` instead of `app.resources.get<Art>()`. */
 val App.art: Art get() = resources.get()

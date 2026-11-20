@@ -73,7 +73,7 @@ You know enough to make Gem Miner your own. Pick a challenge:
 - 💎 **Golden gems.** A rare gem worth 5, with a bigger burst and a higher ding.
 - 🖥️ **Fullscreen.** Make <kbd>F11</kbd> switch `app.window.mode` between `WindowMode.WINDOWED` and `WindowMode.FULLSCREEN` (`import klyph.platform.WindowMode`).
 - 🎮 **Gamepad.** `app.input.gamepads` lists connected controllers. Use `gamepad.leftStick.x` to move. See {{< term "input" >}}.
-- 📳 **Screen shake.** When a rock hits, wiggle `app.camera` for a moment.
+- 📳 **Screen shake.** When a rock hits, set `app.camera.offsetX` and `offsetY` to a few random units every frame for a moment, then back to `0f` (Kip's Screen shake tip on the {{< term "camera" >}} page shows how).
 - ⏩ **Getting harder.** Make `DROP_EVERY` shrink as the round goes on.
 - 🧲 **Power-up.** A magnet that pulls nearby gems toward the cart for 5 seconds.
 

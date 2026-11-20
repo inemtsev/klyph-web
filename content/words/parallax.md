@@ -26,7 +26,7 @@ New in klyph 1.2. A **`ParallaxLayer`** is a {{< idea "entities" "component" >}}
 Here are hills that scroll at half speed and never run out:
 
 ```kotlin
-val hills = Sprite(app.assets.texture("hills.png").asRegion(), layer = -2)
+val hills = Sprite(app.assets.region("hills.png"), layer = -2)
 app.commands.spawn {
     add(Transform, Transform(x = 0f, y = 400f))
     add(Sprite, hills)
@@ -42,7 +42,7 @@ app.commands.spawn {
 With a factor of `0f`, the `Transform` is measured from the middle of the window:
 
 ```kotlin
-val moon = Sprite(app.assets.texture("moon.png").asRegion(), layer = -3)
+val moon = Sprite(app.assets.region("moon.png"), layer = -3)
 app.commands.spawn {
     add(Transform, Transform(x = 250f, y = -200f))   // 250 right, 200 up from the middle
     add(Sprite, moon)
