@@ -65,7 +65,7 @@ Real platformers cheat a little. **Coyote time** lets a jump work a moment after
 {{< /kip >}}
 
 {{< nerd "What it doesn't do" >}}
-There's no physics engine behind it: no mass, no bouncing, no slopes and no moving platforms. Bodies and solids are upright boxes, and bodies don't stop each other.
+There's no physics engine behind it: no mass, no bouncing and no slopes. Bodies and solids are upright boxes, and bodies don't stop each other. Solids can move, though: give one a `Velocity` and it carries whatever stands on it, like a lift. A body that jumps off adds `floorVelocityX` to keep the platform's speed.
 {{< /nerd >}}
 
 Want the whole thing, with coyote time, a jump buffer and enemies that turn at edges? Read the [Platformers guide](https://inemtsev.github.io/klyph/guide/platformers.html), then play and read **Rooftop Roller**, the platformer sample in [`games/roller`](https://github.com/inemtsev/klyph/tree/main/games/roller).
